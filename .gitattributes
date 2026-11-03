@@ -1,0 +1,2 @@
+# Force GitHub Linguist to count main.js in repository language statistics
+main.js linguist-generated=false
