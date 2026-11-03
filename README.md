@@ -162,7 +162,6 @@ Accessible en cliquant sur la **Pokéball dans le ruban latéral gauche**, via l
   * **Position de la capture** : en bas à droite, en bas au centre ou en bas à gauche.
   * **Effets sonores 8-bit** : jingle rétro synthétisé via l'API Web Audio (aucun fichier MP3/WAV externe requis).
   * **Bouton Tester normale** : simule instantanément une capture standard.
-  * **Bouton Tester Shiny ✨** : force l'apparition immédiate d'un Pokémon Shiny pour admirer l'animation et ses badges rouges.
   * **Gestion des données** : réinitialiser le compteur de frappe ou vider l'historique du Pokédex.
 
 ---
@@ -174,7 +173,6 @@ Accessible en cliquant sur la **Pokéball dans le ruban latéral gauche**, via l
 | `Ouvrir le Pokédex` | Ouvre la vue dédiée du Pokédex dans un onglet |
 | `Télécharger les 2050 sprites Pokémon (Hors-Ligne)` | Télécharge et installe les 2050 GIFs dans `sprites/` |
 | `Tester une apparition de Pokémon` | Déclenche une capture de test normale |
-| `Tester une apparition de Pokémon Shiny` | Déclenche une capture de test Shiny (✨) |
 
 ---
 

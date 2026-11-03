@@ -121,6 +121,105 @@
   100% { transform: scale(0.8); opacity: 0.15; }
 }
 
+/* ==========================================================================
+   Dynamic Spawn Appearance Animations (Scaled by Rarity)
+   User-requested: 30% scale rotated right, then bigger rotated left, then center bounce
+   ========================================================================== */
+
+/* Default dynamic spawn */
+.pokemon-stage-sprite.spawn-dynamic {
+  animation: pokemon-spawn-dynamic 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards, pokemon-bounce 0.9s ease-in-out 0.75s infinite alternate;
+}
+.pokemon-stage-shadow.spawn-dynamic {
+  animation: pokemon-shadow-spawn-dynamic 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards, pokemon-shadow-scale 0.9s ease-in-out 0.75s infinite alternate;
+}
+
+/* Common (~0.6s snappy entrance) */
+.rarity-common .pokemon-stage-sprite.spawn-dynamic {
+  animation: pokemon-spawn-dynamic 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards, pokemon-bounce 0.9s ease-in-out 0.6s infinite alternate;
+}
+.rarity-common .pokemon-stage-shadow.spawn-dynamic {
+  animation: pokemon-shadow-spawn-dynamic 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards, pokemon-shadow-scale 0.9s ease-in-out 0.6s infinite alternate;
+}
+
+/* Uncommon (~0.75s standard entrance) */
+.rarity-uncommon .pokemon-stage-sprite.spawn-dynamic {
+  animation: pokemon-spawn-dynamic 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards, pokemon-bounce 0.9s ease-in-out 0.75s infinite alternate;
+}
+.rarity-uncommon .pokemon-stage-shadow.spawn-dynamic {
+  animation: pokemon-shadow-spawn-dynamic 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards, pokemon-shadow-scale 0.9s ease-in-out 0.75s infinite alternate;
+}
+
+/* Rare (~0.95s dramatic entrance) */
+.rarity-rare .pokemon-stage-sprite.spawn-dynamic {
+  animation: pokemon-spawn-dynamic 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards, pokemon-bounce 0.9s ease-in-out 0.95s infinite alternate;
+}
+.rarity-rare .pokemon-stage-shadow.spawn-dynamic {
+  animation: pokemon-shadow-spawn-dynamic 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards, pokemon-shadow-scale 0.9s ease-in-out 0.95s infinite alternate;
+}
+
+/* Epic (~1.15s powerful entrance) */
+.rarity-epic .pokemon-stage-sprite.spawn-dynamic {
+  animation: pokemon-spawn-dynamic 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards, pokemon-bounce 0.9s ease-in-out 1.15s infinite alternate;
+}
+.rarity-epic .pokemon-stage-shadow.spawn-dynamic {
+  animation: pokemon-shadow-spawn-dynamic 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards, pokemon-shadow-scale 0.9s ease-in-out 1.15s infinite alternate;
+}
+
+/* Legendary (~1.4s grand heroic entrance) */
+.rarity-legendary .pokemon-stage-sprite.spawn-dynamic {
+  animation: pokemon-spawn-dynamic 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards, pokemon-bounce 0.9s ease-in-out 1.4s infinite alternate;
+}
+.rarity-legendary .pokemon-stage-shadow.spawn-dynamic {
+  animation: pokemon-shadow-spawn-dynamic 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards, pokemon-shadow-scale 0.9s ease-in-out 1.4s infinite alternate;
+}
+
+@keyframes pokemon-spawn-dynamic {
+  0% {
+    opacity: 0;
+    transform: scale(0.05) rotate(24deg) translateX(18px);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(0.3) rotate(16deg) translateX(12px);
+  }
+  62% {
+    opacity: 1;
+    transform: scale(0.72) rotate(-14deg) translateX(-8px);
+  }
+  86% {
+    opacity: 1;
+    transform: scale(1.05) rotate(3deg) translateX(1px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg) translateX(0);
+  }
+}
+
+@keyframes pokemon-shadow-spawn-dynamic {
+  0% {
+    opacity: 0;
+    transform: scale(0.05) translateX(18px);
+  }
+  28% {
+    opacity: 0.18;
+    transform: scale(0.3) translateX(12px);
+  }
+  62% {
+    opacity: 0.25;
+    transform: scale(0.72) translateX(-8px);
+  }
+  86% {
+    opacity: 0.32;
+    transform: scale(1.05) translateX(1px);
+  }
+  100% {
+    opacity: 0.3;
+    transform: scale(1) translateX(0);
+  }
+}
+
 /* Pokémon sucked into Pokéball */
 .pokemon-stage-sprite-wrap.captured {
   animation: pokemon-capture-shrink 0.5s ease forwards;
@@ -617,6 +716,8 @@
   position: relative;
   transition: all 0.2s ease;
   cursor: pointer;
+  content-visibility: auto;
+  contain-intrinsic-size: 110px 140px;
 }
 .pokedex-grid-card:hover {
   transform: translateY(-3px);
@@ -803,3 +904,170 @@
   margin-bottom: 4px;
 }
 
+
+
+/* ==========================================================================
+   Rarity Colored Contours & Outlines (Visual cues without written text)
+   ========================================================================== */
+
+/* 1. Encounter HUD Cards: Colored Contours & Aura Glows */
+.pokemon-encounter-card.rarity-common {
+  border: 2px solid rgba(148, 163, 184, 0.45);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 10px rgba(148, 163, 184, 0.25);
+}
+
+.pokemon-encounter-card.rarity-uncommon {
+  border: 2px solid #22c55e;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 14px rgba(34, 197, 94, 0.4);
+}
+
+.pokemon-encounter-card.rarity-rare {
+  border: 2px solid #3b82f6;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 18px rgba(59, 130, 246, 0.5);
+}
+
+.pokemon-encounter-card.rarity-epic {
+  border: 2px solid #a855f7;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 22px rgba(168, 85, 247, 0.6);
+}
+
+.pokemon-encounter-card.rarity-legendary {
+  position: relative;
+  border: 2px solid #f59e0b;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(245, 158, 11, 0.6);
+  animation: pokemon-card-entrance 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.pokemon-encounter-card.rarity-legendary::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 17px;
+  box-shadow: 0 0 28px rgba(245, 158, 11, 0.85), 0 0 45px rgba(234, 88, 12, 0.4);
+  opacity: 0.35;
+  animation: legendary-glow-pulse 1.8s ease-in-out infinite alternate;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+@keyframes legendary-glow-pulse {
+  0% { opacity: 0.25; }
+  100% { opacity: 0.85; }
+}
+
+/* 2. Pokédex Grid Cards: Colored Contours */
+.pokedex-grid-card.rarity-common {
+  border: 1.5px solid rgba(148, 163, 184, 0.35);
+}
+
+.pokedex-grid-card.rarity-uncommon {
+  border: 1.5px solid rgba(34, 197, 94, 0.55);
+}
+
+.pokedex-grid-card.rarity-rare {
+  border: 2px solid rgba(59, 130, 246, 0.65);
+  box-shadow: 0 2px 10px rgba(59, 130, 246, 0.18);
+}
+
+.pokedex-grid-card.rarity-epic {
+  border: 2px solid rgba(168, 85, 247, 0.75);
+  box-shadow: 0 3px 14px rgba(168, 85, 247, 0.28);
+}
+
+.pokedex-grid-card.rarity-legendary {
+  border: 2px solid #f59e0b;
+  box-shadow: 0 4px 18px rgba(245, 158, 11, 0.38);
+}
+
+/* 3. Catch Journal (Journal des Captures): Row & Sprite Frame Contours */
+.pokedex-capture-table tr.pokedex-journal-row {
+  border-left: 4px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.pokedex-capture-table tr.pokedex-journal-row.rarity-common {
+  border-left-color: rgba(148, 163, 184, 0.5);
+}
+
+.pokedex-capture-table tr.pokedex-journal-row.rarity-uncommon {
+  border-left-color: #22c55e;
+}
+
+.pokedex-capture-table tr.pokedex-journal-row.rarity-rare {
+  border-left-color: #3b82f6;
+}
+
+.pokedex-capture-table tr.pokedex-journal-row.rarity-epic {
+  border-left-color: #a855f7;
+  background: rgba(168, 85, 247, 0.04);
+}
+
+.pokedex-capture-table tr.pokedex-journal-row.rarity-legendary {
+  border-left-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.05);
+}
+
+/* Sprite frame thumbnail with colored contour in table */
+.pokedex-table-sprite-frame {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background-secondary, #1e1e24);
+  transition: all 0.2s ease;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.pokedex-table-sprite-frame.rarity-common {
+  border: 2px solid rgba(148, 163, 184, 0.45);
+  box-shadow: 0 0 6px rgba(148, 163, 184, 0.15);
+}
+
+.pokedex-table-sprite-frame.rarity-uncommon {
+  border: 2px solid #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.25);
+}
+
+.pokedex-table-sprite-frame.rarity-rare {
+  border: 2px solid #3b82f6;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.35);
+}
+
+.pokedex-table-sprite-frame.rarity-epic {
+  border: 2px solid #a855f7;
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.45);
+}
+
+.pokedex-table-sprite-frame.rarity-legendary {
+  border: 2px solid #f59e0b;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.55);
+}
+
+.pokedex-rarity-select {
+  font-size: 12px;
+}
+
+
+/* Load More Button for Journal Pagination */
+.pokedex-load-more-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 18px 0;
+}
+
+.pokedex-btn-load-more {
+  padding: 8px 24px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pokedex-btn-load-more:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
